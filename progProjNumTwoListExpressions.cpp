@@ -13,6 +13,7 @@ private:
     char expressionOperator;
 
 public:
+    // Constructor sets up expression values
     Expression(int firstOperand, char op, int secondOperand)
     {
         operand1 = firstOperand;
@@ -20,6 +21,7 @@ public:
         operand2 = secondOperand;
     }
 
+    // Calculates result based on operator
     int getResult() const
     {
         if (expressionOperator == '+')
@@ -44,11 +46,13 @@ public:
         }
     }
 
+    // Returns the operator used in expression
     char getOperator() const
     {
         return expressionOperator;
     }
 
+    // Formats expression into readable string
     string toString() const
     {
         stringstream output;
@@ -63,17 +67,20 @@ public:
     }
 };
 
+// Checks if operator is valid
 bool isSupportedOperator(char op);
 void addExpression(vector<Expression> &expressions);
 void listAllExpressions(const vector<Expression> &expressions);
 void listByOperator(const vector<Expression> &expressions);
 void listSummary(const vector<Expression> &expressions);
 
+// Returns true if operator is supported
 bool isSupportedOperator(char op)
 {
     return op == '+' || op == '-' || op == '/' || op == '*' || op == '%';
 }
 
+// Handles adding a new expression
 void addExpression(vector<Expression> &expressions)
 {
     int firstOperand;
@@ -82,16 +89,18 @@ void addExpression(vector<Expression> &expressions)
 
     cout << "Please enter an expression: ";
 
+    // Validate first number input
     if (!(cin >> firstOperand))
     {
         cout << "Invalid operand. Number is expected." << endl;
-        cin.clear();
-        cin.ignore(1000, '\n');
+        cin.clear();            // Reset input error state
+        cin.ignore(1000, '\n'); // Clear bad input
         return;
     }
 
     cin >> op;
 
+    // Validate second number input
     if (!(cin >> secondOperand))
     {
         cout << "Invalid operand. Number is expected." << endl;
@@ -100,6 +109,7 @@ void addExpression(vector<Expression> &expressions)
         return;
     }
 
+    // Check if operator is allowed
     if (!isSupportedOperator(op))
     {
         cout << "Unsupported expression operator." << endl;
@@ -107,14 +117,18 @@ void addExpression(vector<Expression> &expressions)
         return;
     }
 
+    // Create and store new expression
     Expression newExpression(firstOperand, op, secondOperand);
     expressions.push_back(newExpression);
 
+    // Display the added expression
     cout << newExpression.toString() << endl;
 }
 
+// Displays all stored expressions
 void listAllExpressions(const vector<Expression> &expressions)
 {
+    // Check if list is empty
     if (expressions.size() == 0)
     {
         cout << "There is no expression." << endl;
@@ -123,14 +137,17 @@ void listAllExpressions(const vector<Expression> &expressions)
 
     cout << "All expressions:" << endl;
 
+    // Loop through and print all expressions
     for (int i = 0; i < expressions.size(); i++)
     {
         cout << expressions[i].toString() << endl;
     }
 }
 
+// Displays expressions filtered by operator
 void listByOperator(const vector<Expression> &expressions)
 {
+    // Check if list is empty
     if (expressions.size() == 0)
     {
         cout << "There is no expression." << endl;
@@ -138,13 +155,14 @@ void listByOperator(const vector<Expression> &expressions)
     }
 
     char userSelectedOperator;
-    bool foundMatch = false;
+    bool foundMatch = false; // Tracks if any match found
 
     cout << "Enter an operator: ";
     cin >> userSelectedOperator;
 
     cout << "Expressions with operator " << userSelectedOperator << ":" << endl;
 
+    // Loop and check matching operators
     for (int i = 0; i < expressions.size(); i++)
     {
         if (expressions[i].getOperator() == userSelectedOperator)
@@ -154,6 +172,7 @@ void listByOperator(const vector<Expression> &expressions)
         }
     }
 
+    // If no matches were found
     if (!foundMatch)
     {
         cout << "No expression is found with the operator: "
@@ -161,8 +180,10 @@ void listByOperator(const vector<Expression> &expressions)
     }
 }
 
+// Displays summary of expressions
 void listSummary(const vector<Expression> &expressions)
 {
+    // Checks if our list is empty
     if (expressions.size() == 0)
     {
         cout << "There is no expression." << endl;
@@ -175,14 +196,17 @@ void listSummary(const vector<Expression> &expressions)
     int divideCount = 0;
     int modCount = 0;
 
+    // Initialize largest and smallest values
     int largestResult = expressions[0].getResult();
     int smallestResult = expressions[0].getResult();
 
+    // Loops through expressions to count and compare
     for (int i = 0; i < expressions.size(); i++)
     {
         char currentOperator = expressions[i].getOperator();
         int currentResult = expressions[i].getResult();
 
+        // Count each operator type
         if (currentOperator == '+')
         {
             plusCount++;
@@ -204,17 +228,20 @@ void listSummary(const vector<Expression> &expressions)
             modCount++;
         }
 
+        // Update largest result found
         if (currentResult > largestResult)
         {
             largestResult = currentResult;
         }
 
+        // Update smallest result found
         if (currentResult < smallestResult)
         {
             smallestResult = currentResult;
         }
     }
 
+    // Displays our summary results
     cout << "Total number of expressions: " << expressions.size() << endl;
     cout << "Number of '+' expressions:   " << plusCount << endl;
     cout << "Number of '-' expressions:   " << minusCount << endl;
@@ -227,16 +254,20 @@ void listSummary(const vector<Expression> &expressions)
 
 int main()
 {
+    // Stores all expressions
     vector<Expression> expressions;
+    // Controls program loop
     bool isRunning = true;
     string command;
 
+    // Main program loop
     while (isRunning)
     {
         cout << "Welcome to expression management program. \n";
         cout << "Please enter a command (add, listall, listbyoperator, listsummary, and exit): ";
         cin >> command;
 
+        // Exit program condition
         if (command == "exit")
         {
             cout << "Thank you. Goodbye Important User :)" << endl;
